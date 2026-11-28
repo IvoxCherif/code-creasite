@@ -1,5 +1,6 @@
 /* Code&Créa — vidéo pilotée par le scroll (séquence d'images sur canvas, technique Apple)
-   Images : assets/frames/desktop (301, 12 i/s) et assets/frames/mobile (200, 8 i/s).
+   Images : assets/frames/v2/desktop (301, 12 i/s) et assets/frames/v2/mobile (200, 8 i/s).
+   Nouveau dossier à chaque nouvelle vidéo (v3, v4…) : les navigateurs gardent assets/ 7 jours en cache.
    Fluidité : la lecture suit le scroll avec un amorti, et entre deux images
    la suivante est fondue par-dessus (pas d'effet « saccadé »). */
 (function () {
@@ -13,7 +14,7 @@
   var bar = section.querySelector(".scrolly-progress span");
   var mobile = window.matchMedia("(max-width: 760px)").matches;
 
-  var cfg = mobile ? { dir: "assets/frames/mobile/", count: 200 } : { dir: "assets/frames/desktop/", count: 301 };
+  var cfg = mobile ? { dir: "assets/frames/v2/mobile/", count: 200 } : { dir: "assets/frames/v2/desktop/", count: 301 };
   var frames = new Array(cfg.count);
   var started = false;
   var shown = 0;        // position affichée (en images, fractionnaire), amortie
