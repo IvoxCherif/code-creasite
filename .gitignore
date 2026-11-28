@@ -9,3 +9,6 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Vidéos sources à la racine (le site utilise assets/frames/)
+/*.mp4
