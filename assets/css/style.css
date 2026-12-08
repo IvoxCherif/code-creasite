@@ -559,3 +559,15 @@ html.leaving body { opacity: 0; transform: translateY(-10px); transition: opacit
 .faq-group h2 { font-size: 1.5rem; margin-bottom: 4px; }
 .faq details p a { color: var(--cyan); }
 .faq details p strong { color: var(--text); }
+
+/* Affiches publicitaires (page Réalisations) */
+.posters { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 20px; }
+.poster { margin: 0; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; transition: border-color .3s ease, transform .3s ease; }
+.poster:hover { border-color: rgba(43,184,245,.5); transform: translateY(-3px); }
+.poster > a { display: block; }
+.poster img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; object-fit: cover; background: var(--surface-2); }
+.poster figcaption { padding: 16px 18px 20px; }
+.poster .tag { display: inline-block; font-size: .72rem; padding: 4px 10px; border-radius: 999px; background: rgba(43,184,245,.12); color: var(--cyan); font-family: var(--font-title); font-weight: 600; margin-bottom: 10px; }
+.poster h3 { font-size: 1.05rem; margin: 0 0 6px; }
+.poster p { margin: 0; font-size: .88rem; color: var(--muted); line-height: 1.5; }
+@media (max-width: 520px) { .posters { grid-template-columns: 1fr 1fr; gap: 14px; } .poster figcaption { padding: 12px 12px 14px; } .poster p { font-size: .8rem; } }
