@@ -571,3 +571,8 @@ html.leaving body { opacity: 0; transform: translateY(-10px); transition: opacit
 .poster h3 { font-size: 1.05rem; margin: 0 0 6px; }
 .poster p { margin: 0; font-size: .88rem; color: var(--muted); line-height: 1.5; }
 @media (max-width: 520px) { .posters { grid-template-columns: 1fr 1fr; gap: 14px; } .poster figcaption { padding: 12px 12px 14px; } .poster p { font-size: .8rem; } }
+/* Déclinaisons (abribus 3:2, post carré, story 9:16) : l'image garde son propre format */
+.posters-sub { margin: 40px 0 16px; font-size: 1.2rem; }
+.posters--formats { grid-template-columns: 2fr 1fr 1fr; align-items: start; }
+.poster--free img { aspect-ratio: auto; }
+@media (max-width: 860px) { .posters--formats { grid-template-columns: 1fr 1fr; } .posters--formats .poster--wide { grid-column: 1 / -1; } }
