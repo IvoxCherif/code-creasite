@@ -1,3 +1,8 @@
+# Derrière le proxy HTTPS partagé (/opt/proxy) : ce conteneur ne sert que du HTTP interne.
+{
+	auto_https off
+}
+
 # codecréa.com (nom de domaine accentué = xn--codecra-gya.com en punycode)
 
 # En-têtes de sécurité, appliqués aux pages normales ET à la page 404
@@ -16,12 +21,12 @@
 	}
 }
 
-www.xn--codecra-gya.com {
+http://www.xn--codecra-gya.com {
 	import securite
 	redir https://xn--codecra-gya.com{uri} permanent
 }
 
-xn--codecra-gya.com {
+http://xn--codecra-gya.com {
 	import securite
 	root * /srv
 

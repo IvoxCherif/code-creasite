@@ -6,16 +6,15 @@ services:
     image: codecrea-site:latest
     container_name: codecrea-site
     restart: unless-stopped
-    # Liés uniquement à l'IP publique (le 443 de Tailscale/Panthéon reste intact)
-    ports:
-      - "2.25.6.122:80:80"
-      - "2.25.6.122:443:443"
-      - "2.25.6.122:443:443/udp"
+    # Plus de ports publics : le proxy partagé (/opt/proxy, réseau « web ») gère le HTTPS.
+    expose:
+      - "80"
     volumes:
       - caddy_data:/data
       - caddy_config:/config
     networks:
       - codecrea
+      - web
     read_only: true
     tmpfs:
       - /tmp
@@ -31,6 +30,8 @@ services:
 networks:
   codecrea:
     name: codecrea
+  web:
+    external: true
 
 volumes:
   caddy_data:
